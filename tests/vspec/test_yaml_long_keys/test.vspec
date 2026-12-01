@@ -1,0 +1,23 @@
+#
+# Deep tree with long dotted names, the flat YAML export must not use the explicit "? key" syntax for these.
+#
+A:
+  type: branch
+  description: Branch A.
+
+A.AnExtremelyLongBranchNameNumberOne:
+  type: branch
+  description: Long branch name.
+
+A.AnExtremelyLongBranchNameNumberOne.AnExtremelyLongBranchNameNumberTwo:
+  type: branch
+  description: Long branch name.
+
+A.AnExtremelyLongBranchNameNumberOne.AnExtremelyLongBranchNameNumberTwo.AnExtremelyLongBranchNameNumberThree:
+  type: branch
+  description: Long branch name.
+
+A.AnExtremelyLongBranchNameNumberOne.AnExtremelyLongBranchNameNumberTwo.AnExtremelyLongBranchNameNumberThree.AnExtremelyLongSignalName:
+  datatype: int8
+  type: sensor
+  description: Signal whose dotted path is longer than 128 characters.

@@ -46,6 +46,19 @@ class NoAliasDumper(yaml.SafeDumper):
     def ignore_aliases(self, data):
         return True
 
+    def check_simple_key(self):
+        # PyYAML only emits a key in the plain "key: value" form if its length (including the implicit tag)
+        # is below 128 characters, i.e. keys of roughly 123 characters or more are written in the explicit
+        # "? key" / ": value" form. Flat dotted paths of
+        # deep trees (e.g. when using instances) easily exceed that, so keep single-line scalar keys
+        # in the plain form regardless of length. The explicit form is valid YAML, but hard to read.
+        if isinstance(self.event, yaml.ScalarEvent):
+            if self.analysis is None:
+                self.analysis = self.analyze_scalar(self.event.value)
+            if not self.analysis.empty and not self.analysis.multiline:
+                return True
+        return super().check_simple_key()
+
     def write_line_break(self, data=None):
         super().write_line_break(data)
         if len(self.indents) == 1:
